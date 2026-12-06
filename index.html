@@ -20,7 +20,7 @@ try{const c=document.createElement('canvas');const g=c.getContext('webgl2')||c.g
  if(g){gl.v=g instanceof WebGL2RenderingContext?"WebGL 2":"WebGL 1";
   const d=g.getExtension('WEBGL_debug_renderer_info');
   if(d){const rr=g.getParameter(d.UNMASKED_RENDERER_WEBGL);
-   const m=rr.match(/Adreno[^,)]*/); gl.r=m?m[0]:rr.slice(0,40);}}}catch(e){}
+   const m=rr.match(/Adreno.{0,20}?\d{3}/); gl.r=m?m[0]:rr.slice(0,40);}}}catch(e){}
 
 const cards=[
  ["engine", grab(/Chrome\/([\d.]+)/)!=="none"?"Chromium "+grab(/Chrome\/([\d.]+)/):"no Chrome token", true],
