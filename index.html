@@ -59,10 +59,17 @@ function loop(){
    }
    n++;
    v.textContent = n<400 ? n+"" : "400 ok";
-   if(n<400) setTimeout(step,0);
+   if(n<400) setTimeout(step,0); else summary();
   }catch(e){ fails++; v.textContent="err "+n; }
  };
  step();
+}
+function summary(){
+ k.textContent="result";
+ v.className="small";
+ v.innerHTML=cards.map(c=>'<b style="color:#e8a15c">'+c[0]+'</b> '+String(c[1]).replace(/&/g,"&amp;").replace(/</g,"&lt;")+'<br>').join("")+
+  '<b style="color:#e8a15c">loop</b> 400 ok';
+ bar.style.transition="none"; bar.style.width="0";
 }
 setTimeout(card,600);
 </script>
